@@ -22,5 +22,9 @@ RUN npm install -g serve
 # Expose port (CapRover uses PORT environment variable)
 EXPOSE 3000
 
+# Let Docker Swarm replace the container when the server stops responding
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD wget -q -O /dev/null http://127.0.0.1:3000/ || exit 1
+
 # Start the app
 CMD ["serve", "-s", "dist", "-l", "3000"]
