@@ -42,6 +42,17 @@ caprover deploy \
   --tarFile ./build-ef-pet-dex-catalog.tar
 ```
 
+Current deploy (GHCR image flow, replaces the tarball above):
+
+```bash
+# one-time setup: support/DEPLOY.md
+support/deploy.sh              # lint + audit + docker build + push + caprover deploy
+support/deploy.sh --yes        # skip confirmation
+support/deploy.sh --image <old-sha> --yes   # rollback to an old tag
+support/deploy.sh --tarball    # old flow fallback
+```
+
+
 ```cmd
 
 ```

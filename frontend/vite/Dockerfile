@@ -13,6 +13,14 @@ RUN npm ci
 # Copy source code
 COPY . .
 
+# Rebuild .env.production from the VITE_ENV_FILE_B64 build-arg
+# (set by support/deploy.sh; the .dockerignore excludes .env.* files).
+# Vite inlines VITE_* vars at build time.
+ARG VITE_ENV_FILE_B64=""
+RUN if [ -n "$VITE_ENV_FILE_B64" ]; then \
+        printf '%s' "$VITE_ENV_FILE_B64" | base64 -d > .env.production; \
+    fi
+
 # Build the app (Vite will automatically use .env.production)
 RUN npm run build
 
